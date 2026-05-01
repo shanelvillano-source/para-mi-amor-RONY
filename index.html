@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.card {
+  position: relative;
+  top: 20%;
+  margin: auto;
+  width: 80%;
+  max-width: 400px;
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+  font-size: 28px;
+}
+
+p {
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  background: white;
+  color: #ff4b7d;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#mensaje {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* corazones */
+.heart {
+  position: absolute;
+  color: white;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Para ti, mi amor ❤️</h1>
+
+  <p>
+    Sé que tu trabajo no es fácil…  
+    cada día das lo mejor de ti, incluso cuando estás cansado.
+  </p>
+
+  <p>
+    Solo quiero que sepas que te admiro muchísimo,  
+    que estoy orgullosa de todo lo que haces  
+    y de la persona increíble que eres.
+  </p>
+
+  <button onclick="mostrarMensaje()">Tócame 💌</button>
+
+  <div id="mensaje"></div>
+</div>
+
+<script>
+function mostrarMensaje() {
+  document.getElementById("mensaje").innerText =
+  "Gracias por esforzarte cada día. Siempre estaré contigo. Te amo muchísimo ❤️";
+}
+
+// crear corazones animados
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
